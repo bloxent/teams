@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'solo' => 'acceso personal',
+    'planned' => 'Termina la llave de invitado :key',
+    'hooks' => [
+        'made' => 'Se creó una llave de invitado',
+        'used' => 'Un invitado entró con una llave',
+        'over' => 'Terminó sola una llave de invitado',
+        'end' => 'Alguien terminó una llave de invitado',
+    ],
+    'no' => [
+        'closed' => 'Aquí los mapas nuevos los crean los administradores.',
+        'server' => 'Uno de estos servidores no existe o no puedes dar permisos en él.',
+        'solo' => 'Es una sola persona, no un equipo.',
+        'there' => ':user ya está.',
+        'many' => 'No puede haber más de :count.',
+        'self' => 'Eres tú. El mapa ya es tuyo.',
+        'no_server' => 'No hay ninguna cuenta con esa dirección. Podrás añadir personas nuevas cuando tengas un servidor.',
+        'slowly' => 'Has añadido a muchas personas nuevas. Sigue dentro de una hora.',
+        'meanwhile' => 'Alguien lo cambió mientras tanto. Míralo de nuevo.',
+        'keys_closed' => 'Las llaves de invitado están desactivadas en este panel.',
+        'key_uses' => 'Una llave es para :count personas como máximo y no menos de las que ya entraron.',
+        'key_plan' => 'El plan de :server no permite más llaves.',
+        'key_days' => 'Una llave dura como máximo estos días: :count',
+        'past' => 'El final debe estar al menos a un minuto.',
+        'gone' => 'Esto ya no existe.',
+        'not_yours' => 'Solo puedes dar permisos que tú tienes.',
+        'name' => 'El nombre :name ya existe.',
+        'key' => 'Esta llave no abre nada. Ha terminado o el enlace está incompleto.',
+        'key_yours' => 'Es tu propia llave.',
+        'key_out' => 'Se terminó tu acceso con esta llave.',
+        'key_full' => 'Ya entraron todos los que podían con esta llave.',
+        'key_empty' => 'Ahora no hay ningún servidor tras esta llave.',
+        'key_has' => 'Ya puedes hacerlo todo ahí.',
+    ],
+];

@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'solo' => 'persönlicher Zugang',
+    'planned' => 'Gastschlüssel :key endet',
+    'hooks' => [
+        'made' => 'Ein Gastschlüssel wurde angelegt',
+        'used' => 'Ein Gast kam mit einem Schlüssel herein',
+        'over' => 'Ein Gastschlüssel ist abgelaufen',
+        'end' => 'Jemand hat einen Gastschlüssel beendet',
+    ],
+    'no' => [
+        'closed' => 'Neue Karten legen hier Administratoren an.',
+        'server' => 'Einen dieser Server gibt es nicht, oder du darfst dort keine Rechte weitergeben.',
+        'solo' => 'Das ist eine einzelne Person, kein Team.',
+        'there' => ':user ist schon dabei.',
+        'many' => 'Mehr als :count geht nicht.',
+        'self' => 'Das bist du. Die Karte gehört dir schon.',
+        'no_server' => 'Zu dieser Adresse gibt es kein Konto. Neue Leute kannst du hinzufügen, sobald du einen Server hast.',
+        'slowly' => 'Du hast viele neue Leute hinzugefügt. Mach in einer Stunde weiter.',
+        'meanwhile' => 'Jemand hat das inzwischen geändert. Sieh es dir noch einmal an.',
+        'keys_closed' => 'Gastschlüssel sind in diesem Panel ausgeschaltet.',
+        'key_uses' => 'Ein Schlüssel ist für höchstens :count Leute und für nicht weniger, als schon drin sind.',
+        'key_plan' => 'Der Plan von :server erlaubt keine weiteren Schlüssel.',
+        'key_days' => 'Ein Schlüssel gilt höchstens so viele Tage: :count',
+        'past' => 'Das Ende muss mindestens eine Minute entfernt sein.',
+        'gone' => 'Das gibt es nicht mehr.',
+        'not_yours' => 'Du kannst nur Rechte geben, die du selbst hast.',
+        'name' => 'Den Namen :name gibt es schon.',
+        'key' => 'Dieser Schlüssel öffnet nichts. Er ist beendet, oder der Link ist unvollständig.',
+        'key_yours' => 'Das ist dein eigener Schlüssel.',
+        'key_out' => 'Deine Zeit mit diesem Schlüssel wurde beendet.',
+        'key_full' => 'Alle, für die dieser Schlüssel war, sind schon drin.',
+        'key_empty' => 'Hinter diesem Schlüssel ist gerade kein Server.',
+        'key_has' => 'Du darfst dort schon alles.',
+    ],
+];

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "kinds": [
+    { "id": "in", "group": "servers", "for": ["person"], "on": true, "mail": true },
+    { "id": "out", "group": "servers", "for": ["person"], "on": true, "mail": true },
+    { "id": "soon", "group": "servers", "for": ["person"], "on": true, "mail": true },
+    { "id": "used", "group": "security", "for": ["person", "event"], "on": true, "mail": true },
+    { "id": "over", "group": "servers", "for": ["person"], "on": true, "mail": false },
+    { "id": "made", "group": "security", "for": ["event"], "on": false, "mail": false }
+  ]
+}

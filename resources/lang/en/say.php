@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'solo' => 'personal access',
+    'planned' => 'Guest key :key ends',
+    'hooks' => [
+        'made' => 'A guest key was made',
+        'used' => 'A guest entered with a key',
+        'over' => 'A guest key ended by itself',
+        'end' => 'A guest key was ended by somebody',
+    ],
+    'no' => [
+        'closed' => 'New maps are made by administrators here.',
+        'server' => 'One of these servers is not there, or you may not pass on rights on it.',
+        'solo' => 'This is one person, not a team.',
+        'there' => ':user is there already.',
+        'many' => 'There can be no more than :count.',
+        'self' => 'This is you. The map is yours already.',
+        'no_server' => 'There is no account with this address. You can add new people once you have a server.',
+        'slowly' => 'You added many new people. Go on in an hour.',
+        'meanwhile' => 'Somebody else changed this in the meantime. Look at it once more.',
+        'keys_closed' => 'Guest keys are switched off on this panel.',
+        'key_uses' => 'A key is for at most :count people, and for no fewer than have entered.',
+        'key_plan' => 'The plan of :server allows no more keys.',
+        'key_days' => 'A key lasts at most this many days: :count',
+        'past' => 'The end has to be at least a minute away.',
+        'gone' => 'This is not there any more.',
+        'not_yours' => 'You can only give rights you have yourself.',
+        'name' => 'There is something called :name already.',
+        'key' => 'This key opens nothing. It has ended, or the link is not complete.',
+        'key_yours' => 'This is your own key.',
+        'key_out' => 'Your time with this key was ended.',
+        'key_full' => 'Everybody this key was for is in already.',
+        'key_empty' => 'There is no server behind this key at the moment.',
+        'key_has' => 'You may do everything there already.',
+    ],
+];

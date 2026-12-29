@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'solo' => 'accès personnel',
+    'planned' => 'Fin de la clé d\'invité :key',
+    'hooks' => [
+        'made' => 'Une clé d\'invité a été créée',
+        'used' => 'Un invité est entré avec une clé',
+        'over' => 'Une clé d\'invité a pris fin',
+        'end' => 'Quelqu\'un a mis fin à une clé d\'invité',
+    ],
+    'no' => [
+        'closed' => 'Ici, les nouvelles cartes sont créées par les administrateurs.',
+        'server' => 'L\'un de ces serveurs n\'existe pas, ou vous ne pouvez pas y donner de droits.',
+        'solo' => 'C\'est une seule personne, pas une équipe.',
+        'there' => ':user y est déjà.',
+        'many' => 'Pas plus de :count.',
+        'self' => 'C\'est vous. La carte est déjà à vous.',
+        'no_server' => 'Aucun compte n\'a cette adresse. Vous pourrez ajouter de nouvelles personnes quand vous aurez un serveur.',
+        'slowly' => 'Vous avez ajouté beaucoup de personnes. Continuez dans une heure.',
+        'meanwhile' => 'Quelqu\'un l\'a modifié entre-temps. Regardez à nouveau.',
+        'keys_closed' => 'Les clés d\'invité sont désactivées sur ce panel.',
+        'key_uses' => 'Une clé vaut pour :count personnes au plus, et pas moins que celles déjà entrées.',
+        'key_plan' => 'L\'offre de :server n\'autorise pas plus de clés.',
+        'key_days' => 'Une clé dure au plus ce nombre de jours : :count',
+        'past' => 'La fin doit être dans une minute au moins.',
+        'gone' => 'Cela n\'existe plus.',
+        'not_yours' => 'Vous ne pouvez donner que les droits que vous avez.',
+        'name' => 'Le nom :name est déjà pris.',
+        'key' => 'Cette clé n\'ouvre rien. Elle est terminée, ou le lien est incomplet.',
+        'key_yours' => 'C\'est votre propre clé.',
+        'key_out' => 'Votre accès par cette clé a pris fin.',
+        'key_full' => 'Toutes les places de cette clé sont prises.',
+        'key_empty' => 'Aucun serveur ne se trouve derrière cette clé pour l\'instant.',
+        'key_has' => 'Vous pouvez déjà tout y faire.',
+    ],
+];

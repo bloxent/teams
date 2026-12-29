@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "games": "all",
+  "closing": "server",
+  "limits": {
+    "people": { "type": "number", "min": 0, "max": 500, "default": 500, "unit": "", "none": 500 },
+    "keys": { "type": "number", "min": 0, "max": 50, "default": 50, "unit": "", "none": 50 }
+  }
+}

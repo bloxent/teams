@@ -1,0 +1,869 @@
+/* Your classes start with teamsx: so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(teamsx);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(teamsx);
+@import '@pterodactyl/sdk/theme.css';
+@source './**/*.{ts,tsx}';
+
+/* The panel writes buttons, labels and titles in capitals. Ours are plain. */
+:is(.teamsx-page, .teamsx-ask, .teamsx-near) :is(h1, h2, h3, p, span, div, label, legend, button, a, dt, dd),
+.teamsx-title,
+[role='dialog'][data-teams] button {
+    text-transform: none;
+    letter-spacing: normal;
+}
+:is(.teamsx-page, .teamsx-near, .teamsx-ask) {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--foreground);
+}
+.teamsx-page > * + * {
+    margin-block-start: 20px;
+}
+.teamsx-title {
+    display: block;
+}
+:is(.teamsx-ask, .teamsx-title)[dir='rtl'] {
+    text-align: right;
+}
+/* Every kind of field looks the same, on a card and in a dialog. */
+:is(.teamsx-page, .teamsx-ask) {
+    --input: var(--background);
+    --input-border: var(--border);
+}
+.teamsx-ask {
+    max-height: min(68vh, 720px);
+    overflow-y: auto;
+    padding: 2px;
+}
+.teamsx-ask > * + * {
+    margin-block-start: 18px;
+}
+@media (min-width: 640px) {
+    .teamsx-ask[data-wide] {
+        width: 38rem;
+        max-width: 100%;
+    }
+}
+/* The panel gives a number field two borders, one around the other. */
+:is(.teamsx-page, .teamsx-ask) [data-ui='number-input'][data-part='root'] {
+    border-width: 0;
+}
+/* The sign that closes a dialog stands free, without a tile. */
+[role='dialog'][data-teams] > div:last-child > button {
+    border-color: transparent;
+    background: transparent;
+}
+/* From right to left the title begins on the right, and the closing sign stands across from it. */
+[role='dialog'][data-teams] [data-part='heading'] {
+    flex: 1;
+    min-width: 0;
+}
+[role='dialog'][data-teams][data-teams='rtl'] [data-part='title'] {
+    padding-inline: 16px 0;
+    direction: ltr;
+}
+[role='dialog'][data-teams][data-teams='rtl'] > div:last-child {
+    right: auto;
+    left: 0;
+}
+/* The panel's own quiet colour is too faint on a card in its stock theme. */
+.teamsx-quiet {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--foreground) 76%, transparent);
+    overflow-wrap: anywhere;
+}
+.teamsx-wrong {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--destructive) 55%, var(--foreground));
+}
+.teamsx-strong {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.teamsx-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.teamsx-wait {
+    padding-block: 40px;
+}
+.teamsx-dot {
+    display: inline-block;
+    margin-inline-end: 4px;
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 4px;
+    background: #3fb950;
+}
+.teamsx-dot[data-tone='wait'] {
+    background: #d9a21b;
+}
+.teamsx-dot[data-tone='bad'] {
+    background: #e5534b;
+}
+.teamsx-dot[data-tone='quiet'] {
+    border: 1.5px solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    background: none;
+}
+
+/* Boxes */
+.teamsx-box {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+.teamsx-box > * + * {
+    margin-block-start: 14px;
+}
+.teamsx-box > :is(h2, h3) {
+    font-size: 16px;
+    font-weight: 600;
+}
+.teamsx-empty {
+    padding-block: 34px;
+    text-align: center;
+}
+.teamsx-empty > * + * {
+    margin-block-start: 8px;
+}
+.teamsx-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+.teamsx-line > * + *,
+.teamsx-buttons > * + * {
+    margin-block-start: 0;
+}
+.teamsx-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.teamsx-stack > * + * {
+    margin-block-start: 16px;
+}
+/* Tabs */
+.teamsx-tabs {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+}
+.teamsx-tab {
+    flex: none;
+    min-height: 42px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--foreground) 80%, transparent);
+    cursor: pointer;
+    transition: color 140ms ease-out, border-color 140ms ease-out;
+}
+.teamsx-tab:hover,
+.teamsx-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.teamsx-tab[aria-selected='true'] {
+    border-color: var(--primary);
+}
+.teamsx-tab:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+.teamsx-count {
+    margin-inline-start: 6px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+/* Fields */
+.teamsx-field > .teamsx-label {
+    display: block;
+    margin-block-end: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+.teamsx-field > :is(.teamsx-quiet, .teamsx-wrong) {
+    margin-block-start: 6px;
+    font-size: 13px;
+}
+.teamsx-fields {
+    display: grid;
+    gap: 14px;
+}
+@media (min-width: 560px) {
+    .teamsx-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .teamsx-fields[data-three] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.teamsx-tick {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding-block: 9px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+}
+.teamsx-tick > :first-child {
+    margin-block-start: 3px;
+}
+.teamsx-tick > span:last-child {
+    min-width: 0;
+    flex: 1;
+}
+.teamsx-choices {
+    display: grid;
+    gap: 8px;
+}
+@media (min-width: 520px) {
+    .teamsx-choices[data-columns] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.teamsx-choices[data-columns] > .teamsx-choice {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.teamsx-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 120ms ease-out;
+}
+.teamsx-choice:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.teamsx-choice:active {
+    transform: scale(0.99);
+}
+.teamsx-choice[data-on] {
+    border-color: var(--primary);
+}
+.teamsx-choice:focus-within:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.teamsx-fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+.teamsx-fold > summary::-webkit-details-marker {
+    display: none;
+}
+.teamsx-fold > summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-inline-start: 10px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 160ms ease-out;
+}
+.teamsx-fold[open] > summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+.teamsx-fold > :not(summary) {
+    margin-block-start: 12px;
+}
+.teamsx-fold > :not(summary) > * + * {
+    margin-block-start: 16px;
+}
+.teamsx-fields > *,
+.teamsx-fold .teamsx-fields > * {
+    margin-block-start: 0;
+}
+
+/* Lists */
+.teamsx-link {
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.teamsx-link:hover {
+    text-decoration: underline;
+}
+.teamsx-save {
+    position: sticky;
+    inset-block-end: 12px;
+    z-index: 5;
+}
+/* On a phone some menus have a bar of their own at the lower edge. */
+@media (max-width: 47.99rem) {
+    :root:has(#roost-menu) .teamsx-save {
+        inset-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* The line on the page of a server and above the list of servers */
+.teamsx-near {
+    margin-block-end: 16px;
+}
+/* These two places are as wide as the window. */
+.teamsx-before {
+    width: min(540px, 100% - 32px);
+    margin-inline: auto;
+}
+.teamsx-here {
+    width: min(1200px, 100% - 32px);
+    margin-inline: auto;
+}
+/* Roost has its own widths for both pages. */
+:root[data-roost-page] .teamsx-before {
+    width: 100%;
+}
+:root[data-roost-page] .teamsx-here {
+    width: calc(100% - 32px);
+}
+.teamsx-near .teamsx-box {
+    padding: 12px 16px;
+    font-size: 14px;
+}
+.teamsx-near .teamsx-box + .teamsx-box {
+    margin-block-start: 8px;
+}
+
+@media (pointer: coarse), (max-width: 47.99rem) {
+    :is(.teamsx-page, .teamsx-ask, .teamsx-near) button:not([role='switch'], [role='checkbox']) {
+        min-height: 40px;
+    }
+}
+.teamsx-in {
+    animation: teamsx-in 180ms ease-out;
+}
+.teamsx-in > * + * {
+    margin-block-start: 16px;
+}
+@keyframes teamsx-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+/* A question instead of the buttons, before something written is lost. */
+.teamsx-leave {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    font-size: 14px;
+}
+.teamsx-leave > .teamsx-buttons {
+    margin-inline-start: auto;
+}
+.teamsx-block {
+    display: block;
+}
+
+/* Lists */
+.teamsx-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    min-height: 56px;
+    padding-block: 10px;
+    font-size: 14px;
+}
+.teamsx-list > li + li {
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+.teamsx-list.teamsx-box {
+    padding-block: 4px;
+}
+.teamsx-row > :first-child {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+.teamsx-row > :nth-child(2):not(:last-child) {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+.teamsx-list > * + *,
+.teamsx-list .teamsx-row {
+    margin-block-start: 0;
+}
+.teamsx-row .teamsx-quiet {
+    font-size: 13px;
+}
+.teamsx-row .teamsx-buttons {
+    gap: 8px 16px;
+}
+.teamsx-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: color-mix(in oklab, var(--primary) 60%, var(--foreground));
+}
+.teamsx-link:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.teamsx-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+.teamsx-who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.teamsx-who > :last-child {
+    min-width: 0;
+}
+.teamsx-sums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+}
+.teamsx-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+form.teamsx-tools {
+    justify-content: flex-start;
+}
+.teamsx-tools > :is(input, :has(> input)) {
+    flex: 1 1 220px;
+    max-width: 380px;
+}
+.teamsx-add {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.teamsx-add > .teamsx-field {
+    flex: 1 1 220px;
+}
+/* Beside the field, not beside its name above it. */
+.teamsx-add > button {
+    align-self: flex-start;
+    margin-block-start: 27px;
+}
+.teamsx-inside {
+    margin-block: 0 14px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.teamsx-steps {
+    display: inline-block;
+    padding-inline-start: 22px;
+    list-style: decimal;
+    text-align: start;
+}
+.teamsx-steps > li + li {
+    margin-block-start: 6px;
+}
+.teamsx-time {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.teamsx-facts {
+    display: grid;
+    gap: 12px 20px;
+}
+@media (min-width: 520px) {
+    .teamsx-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.teamsx-facts dt {
+    font-size: 13px;
+    color: color-mix(in srgb, var(--foreground) 76%, transparent);
+}
+.teamsx-facts dd {
+    overflow-wrap: anywhere;
+}
+
+/* People */
+.teamsx-face {
+    display: block;
+    flex: none;
+    overflow: hidden;
+    border-radius: 8px;
+}
+.teamsx-faces {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+.teamsx-more {
+    padding-inline-start: 3px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Rights */
+.teamsx-kinds > * + * {
+    margin-block-start: 6px;
+    padding-block-start: 6px;
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+.teamsx-kinds .teamsx-tick {
+    min-height: 34px;
+    padding-block: 6px;
+}
+.teamsx-kinds .teamsx-tick.teamsx-strong {
+    font-weight: 600;
+}
+.teamsx-ticks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: 0 16px;
+    padding-inline-start: 26px;
+}
+.teamsx-pick {
+    max-height: 264px;
+    margin-block-start: 8px;
+    padding-inline: 2px 6px;
+    overflow-y: auto;
+}
+.teamsx-pick > .teamsx-choice + .teamsx-choice {
+    margin-block-start: 6px;
+}
+.teamsx-field > .teamsx-pick {
+    margin-block-start: 8px;
+}
+
+/* The map */
+.teamsx-board {
+    position: relative;
+    display: grid;
+    gap: 24px;
+    --knob: color-mix(in oklab, var(--primary) 78%, var(--foreground));
+}
+.teamsx-board h2 {
+    margin-block-end: 10px;
+    font-size: 15px;
+    font-weight: 600;
+}
+.teamsx-side > li + li {
+    margin-block-start: 14px;
+}
+.teamsx-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    transition: border-color 140ms ease-out, opacity 140ms ease-out;
+}
+.teamsx-card:hover {
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+.teamsx-card[data-cool] {
+    opacity: 0.5;
+}
+.teamsx-card[data-over] {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+.teamsx-open {
+    display: block;
+    width: 100%;
+    padding: 14px 16px 2px;
+    border-radius: 12px;
+    text-align: start;
+    cursor: pointer;
+}
+.teamsx-open > * {
+    display: block;
+}
+.teamsx-open > .teamsx-faces {
+    display: flex;
+}
+.teamsx-open > * + * {
+    margin-block-start: 7px;
+}
+.teamsx-open .teamsx-quiet {
+    font-size: 13px;
+}
+:is(.teamsx-open, .teamsx-key, .teamsx-ways button, .teamsx-pill):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+.teamsx-names > bdi {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+/* A name or an address in other letters still stands on the side where the page begins. */
+[dir='rtl'] .teamsx-names > bdi,
+:is(.teamsx-page, .teamsx-ask, .teamsx-near)[dir='rtl'] input[dir='ltr'] {
+    text-align: right;
+}
+.teamsx-new {
+    min-height: 36px;
+    margin: 2px 16px 6px;
+    font-size: 13px;
+}
+.teamsx-ways {
+    margin-block-start: 8px;
+}
+.teamsx-ways button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 9px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 16px;
+    border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    text-align: start;
+    font-size: 14px;
+    cursor: pointer;
+}
+.teamsx-ways button > .teamsx-quiet {
+    margin-inline-start: auto;
+    font-size: 13px;
+}
+.teamsx-lines {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+.teamsx-lines path {
+    fill: none;
+    stroke: var(--knob);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transition: opacity 140ms ease-out, stroke-width 140ms ease-out;
+}
+.teamsx-lines path[data-idle] {
+    stroke: color-mix(in srgb, var(--foreground) 55%, transparent);
+    stroke-dasharray: 2 7;
+}
+.teamsx-lines path[data-hot] {
+    stroke-width: 4;
+}
+.teamsx-lines path[data-cool] {
+    opacity: 0.25;
+}
+.teamsx-lines path[data-pulled] {
+    opacity: 0;
+}
+.teamsx-lines .teamsx-thread {
+    stroke-width: 3.5;
+    transition: none;
+}
+.teamsx-on-line {
+    display: contents;
+}
+.teamsx-pill,
+.teamsx-end {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+.teamsx-pill {
+    max-width: 150px;
+    overflow: hidden;
+    padding: 3px 10px;
+    border: 1.5px solid var(--knob);
+    border-radius: 8px;
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+.teamsx-pill:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+.teamsx-pill:active {
+    transform: translate(-50%, -50%) scale(0.97);
+}
+[data-cool] > .teamsx-pill {
+    opacity: 0.3;
+}
+.teamsx-board[data-pulling] :is(.teamsx-pill, .teamsx-end) {
+    pointer-events: none;
+}
+/* The bead at the end of a line, and the knob a new line is pulled from. Both are easier to hit than they look. */
+.teamsx-end,
+.teamsx-knob {
+    width: 28px;
+    height: 28px;
+    touch-action: none;
+    cursor: grab;
+}
+:is(.teamsx-end, .teamsx-knob)::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 2.5px solid var(--knob);
+    border-radius: 6px;
+    background: var(--knob);
+    transition: transform 140ms ease-out;
+}
+:is(.teamsx-end, .teamsx-knob):hover::after {
+    transform: scale(1.3);
+}
+.teamsx-knob {
+    position: absolute;
+    inset-block-end: 2px;
+}
+.teamsx-knob::after {
+    background: var(--card);
+}
+.teamsx-knob[data-side='team'] {
+    inset-inline-end: -14px;
+}
+.teamsx-knob[data-side='group'] {
+    inset-inline-start: -14px;
+}
+.teamsx-board[data-pulling],
+.teamsx-board[data-pulling] * {
+    cursor: grabbing;
+    user-select: none;
+}
+@media (min-width: 64rem) {
+    .teamsx-board {
+        grid-template-columns: minmax(230px, 300px) minmax(180px, 1fr) minmax(230px, 300px);
+        align-items: start;
+        gap: 0;
+    }
+}
+
+/* Keys */
+.teamsx-keys {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 14px;
+}
+.teamsx-key {
+    height: 100%;
+    padding: 16px;
+    text-align: start;
+    cursor: pointer;
+}
+.teamsx-key > * {
+    display: block;
+}
+.teamsx-key > * + * {
+    margin-block-start: 6px;
+}
+.teamsx-key > .teamsx-time {
+    font-size: 20px;
+}
+[data-over] > .teamsx-key > .teamsx-time {
+    font-size: 14px;
+}
+.teamsx-run {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--foreground) 16%, var(--card));
+}
+.teamsx-run > span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--knob, var(--primary));
+    transform-origin: left;
+}
+[dir='rtl'] .teamsx-run > span {
+    transform-origin: right;
+}
+.teamsx-secret {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+}
+.teamsx-secret > .teamsx-stack {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+.teamsx-secret code {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+.teamsx-qr {
+    width: 168px;
+    height: 168px;
+    flex: none;
+}
+
+/* What happened */
+.teamsx-record h2 {
+    padding-block: 14px 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.teamsx-record > li:first-child > h2 {
+    padding-block-start: 0;
+}
+.teamsx-record.teamsx-box > li {
+    margin-block-start: 0;
+}
+.teamsx-record > li > div {
+    display: flex;
+    gap: 14px;
+    padding-block: 7px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+.teamsx-record time {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--foreground) 76%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.teamsx-page, .teamsx-ask, .teamsx-near) * {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* The panel draws the sign of a list on the right, in whatever direction it is read. */
+:is(.teamsx-page, .teamsx-ask)[dir='rtl'] [data-ui='select'][data-part='trigger'] {
+    right: auto;
+    left: 0;
+}
+:is(.teamsx-page, .teamsx-ask)[dir='rtl'] [data-ui='select'][data-part='input'] {
+    padding-inline: 0.75rem 2.5rem;
+}

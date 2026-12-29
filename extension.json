@@ -1,0 +1,22 @@
+{
+  "id": "teams",
+  "name": "Teams",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Draw a line from a team to a group of servers, and everybody in it has the right rights. A key lets a guest in for a while, and ends by itself.",
+  "provider": "Teams\\TeamsProvider",
+  "autoload": { "Teams\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "teamsx",
+    "screens": [
+      { "id": "map", "area": "account", "path": "teams", "nav": { "label": "Teams", "icon": "waypoints", "order": 20 } },
+      { "id": "admin", "area": "admin", "path": "teams", "nav": { "label": "Teams", "icon": "waypoints", "group": "Servers", "order": 48 } }
+    ]
+  },
+  "keywords": ["teams", "groups", "subusers", "rights", "guests"]
+}
